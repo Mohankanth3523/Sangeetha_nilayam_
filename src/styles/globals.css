@@ -1,0 +1,264 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Sangeetha Nilayam design system
+   Palette: ivory, warm cream, light orange, soft yellow, champagne gold,
+   warm white and soft charcoal. (No red, blue or brown anywhere.)
+------------------------------------------------------------------- */
+@theme {
+  --color-ivory: #fff8e9;
+  --color-cream: #fff4df;
+  --color-orange-soft: #f5c58d;
+  --color-yellow-soft: #f6de91;
+  --color-gold: #d6ae72;
+  --color-gold-light: #ead2a4;
+  --color-gold-deep: #9c7a40; /* darker champagne, used only for small text that needs contrast */
+  --color-warm-white: #ffffff;
+  --color-charcoal: #51483d;
+  --color-charcoal-soft: #6d6355;
+
+  /* festive accents — still no red, blue or brown */
+  --color-saffron: #f29a2e;
+  --color-marigold: #f7b32b;
+  --color-turmeric: #ffd23f;
+  --color-leaf: #6e9a4c;
+  --color-leaf-deep: #4f7a3a;
+  --color-jasmine: #fffdf4;
+  --color-night: #111110;
+
+  /* Kanjeevaram silk: deep emerald with gold zari */
+  --color-emerald: #0f4a35;
+  --color-emerald-deep: #0a3527;
+  --color-emerald-night: #05201a;
+  --color-zari: #e9c46a;
+
+  --font-display: 'Playfair Display', 'Noto Serif Tamil', Georgia, serif;
+  --font-body: 'Inter', 'Noto Serif Tamil', system-ui, sans-serif;
+  --font-tamil: 'Noto Serif Tamil', 'Playfair Display', serif;
+
+  --shadow-soft: 0 10px 40px -12px rgb(156 122 64 / 0.28);
+  --shadow-glow: 0 0 60px 10px rgb(246 222 145 / 0.45);
+
+  --animate-flicker: flicker 2.6s ease-in-out infinite;
+  --animate-float-up: float-up 14s linear infinite;
+  --animate-slow-zoom: slow-zoom 18s ease-out forwards;
+  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1deg); opacity: 1; }
+    25% { transform: scaleY(1.08) scaleX(0.94) rotate(1.5deg); opacity: 0.92; }
+    50% { transform: scaleY(0.95) scaleX(1.03) rotate(-0.5deg); opacity: 1; }
+    75% { transform: scaleY(1.05) scaleX(0.97) rotate(1deg); opacity: 0.95; }
+  }
+  @keyframes float-up {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    10% { opacity: 0.9; }
+    90% { opacity: 0.6; }
+    100% { transform: translate3d(30px, -110vh, 0); opacity: 0; }
+  }
+  @keyframes slow-zoom {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  --animate-bokeh: bokeh 9s ease-in-out infinite;
+  --animate-rays: rays 24s linear infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  --animate-push-in: push-in 14s ease-out forwards;
+
+  @keyframes bokeh {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: var(--o, 0.6); }
+    50% { transform: translate3d(var(--dx, 12px), -14px, 0) scale(1.08); opacity: calc(var(--o, 0.6) * 0.55); }
+  }
+  @keyframes rays {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.95; transform: scale(1.06); }
+  }
+  @keyframes push-in {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-charcoal font-body antialiased;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 15% 10%, rgb(246 222 145 / 0.22), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgb(245 197 141 / 0.16), transparent 45%);
+    background-attachment: fixed;
+  }
+  /* Tamil gets a slightly larger size and taller line-height so matras never clip */
+  :lang(ta) body,
+  [lang='ta'] {
+    font-family: var(--font-tamil);
+  }
+  :lang(ta) p,
+  :lang(ta) li {
+    line-height: 1.95;
+  }
+  :lang(ta) h1,
+  :lang(ta) h2,
+  :lang(ta) h3 {
+    line-height: 1.5;
+  }
+  ::selection {
+    background: rgb(246 222 145 / 0.7);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply px-5 py-20 sm:px-8 md:py-28;
+  }
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl;
+  }
+  .container-wide {
+    @apply mx-auto w-full max-w-6xl;
+  }
+  .eyebrow {
+    @apply text-[0.72rem] font-semibold tracking-[0.32em] text-gold-deep uppercase;
+  }
+  :lang(ta) .eyebrow {
+    @apply tracking-[0.08em] text-[0.85rem] normal-case;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #9c7a40 0%, #c39a5a 30%, #e2c287 50%, #c39a5a 70%, #9c7a40 100%);
+    background-size: 200% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.55);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgb(214 174 114 / 0.35);
+  }
+  .gold-border {
+    border: 1px solid rgb(214 174 114 / 0.55);
+    box-shadow: inset 0 0 0 4px var(--color-warm-white), inset 0 0 0 5px rgb(214 174 114 / 0.45), var(--shadow-soft);
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-medium transition duration-300 select-none;
+    @apply disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-gold {
+    color: var(--color-charcoal);
+    background: linear-gradient(135deg, #ffe08a 0%, #f7b32b 50%, #f29a2e 100%);
+    box-shadow: 0 10px 28px -10px rgb(242 154 46 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .btn-gold:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    @apply border border-gold bg-warm-white/70 text-charcoal hover:bg-cream;
+  }
+}
+
+/* ---------- Luxury surfaces ---------- */
+@layer components {
+  /* woven emerald silk with a soft sheen */
+  .silk-emerald {
+    background-color: var(--color-emerald-deep);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgb(255 210 63 / 0.22), transparent 45%),
+      radial-gradient(ellipse at 90% 100%, rgb(242 154 46 / 0.14), transparent 50%),
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.025) 0 2px, transparent 2px 7px),
+      linear-gradient(115deg, #063524 0%, #0f6a47 28%, #0b5239 50%, #17895c 72%, #063524 100%);
+  }
+  /* rich saffron-to-turmeric silk */
+  .silk-saffron {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgb(255 253 244 / 0.35), transparent 55%),
+      repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 8px),
+      linear-gradient(160deg, #ee8a1c 0%, #f7a928 40%, #ffcf3f 100%);
+  }
+  /* bright turmeric silk */
+  .silk-turmeric {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgb(255 253 244 / 0.85), transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgb(242 154 46 / 0.35), transparent 45%),
+      radial-gradient(ellipse at 100% 60%, rgb(127 174 87 / 0.28), transparent 40%),
+      repeating-linear-gradient(45deg, rgb(255 255 255 / 0.12) 0 2px, transparent 2px 8px),
+      linear-gradient(170deg, #fff6cf 0%, #ffe27a 45%, #ffc94a 100%);
+  }
+  /* fresh banana-leaf green silk */
+  .silk-leaf {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgb(255 230 120 / 0.35), transparent 55%),
+      repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 8px),
+      linear-gradient(160deg, #3f8a3a 0%, #5fa043 45%, #2f7034 100%);
+  }
+  /* warm ivory silk for light sections */
+  .silk-ivory {
+    background-image:
+      radial-gradient(ellipse at 50% 0%, #ffe6a8 0%, transparent 60%),
+      repeating-linear-gradient(45deg, rgb(214 174 114 / 0.07) 0 1px, transparent 1px 9px),
+      linear-gradient(180deg, #fff8e9, #fff1d4);
+  }
+  .zari-frame {
+    border: 1px solid rgb(233 196 106 / 0.85);
+    box-shadow:
+      inset 0 0 0 5px rgb(5 32 26 / 0.35),
+      inset 0 0 0 6px rgb(233 196 106 / 0.55),
+      0 30px 70px -30px rgb(0 0 0 / 0.7),
+      0 0 50px -10px rgb(247 179 43 / 0.25);
+  }
+  .glass-dark {
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgb(233 196 106 / 0.45);
+  }
+  .zari-text {
+    background: linear-gradient(100deg, #f7d27a 0%, #fff3c4 25%, #e9b949 50%, #fff3c4 75%, #f7d27a 100%);
+    background-size: 200% 100%;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
