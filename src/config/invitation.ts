@@ -114,7 +114,7 @@ export const invitation = {
      The public URL of the deployed website. Set VITE_SITE_URL in
      .env.production (or Netlify → Site settings → Environment variables).
      When the site is opened from its real domain, that domain is used. */
-  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined) ?? '',
+  siteUrl: (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://sangeetha-nilayam.pages.dev',
 
   /* ---------------- Audio ---------------- */
   audio: {
