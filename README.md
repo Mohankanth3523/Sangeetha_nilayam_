@@ -66,9 +66,9 @@ camera watermarks), converts them to WebP in two sizes and writes them to
 | --- | --- | --- |
 | `house-front.webp` | The new home (only building picture) | `source-photos/house-front.png` |
 | `og-image.jpg` | WhatsApp / social preview (family's design) | `source-photos/og-image.png` |
-| `family-photo.webp` | Main family portrait, final section | `WhatsApp … 11.38.12 AM.jpeg` |
+| `family-photo.webp` | Main family photo (pooja room), final section | `source-photos/family-pooja-room.png` |
 | `divine-shrine.webp` | Divine blessings section | `God.jpeg` |
-| `family-gallery-01…05.webp` | “Moments We Treasure” gallery | the other WhatsApp photos |
+| `family-gallery-01, 04, 05.webp` | “Moments We Treasure” gallery | the other WhatsApp photos |
 | `og-image.jpg` (1200×630) | WhatsApp / social link preview | villa photo + title |
 
 > **Note:** the two villa pictures (“Demo house”) are screenshots of

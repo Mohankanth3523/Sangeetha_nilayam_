@@ -10,12 +10,10 @@ mkdirSync(OUT, { recursive: true });
 
 /** crop: area to keep (removes phone UI / camera watermarks). */
 const jobs = [
-  { src: 'family-portrait-hd.png', out: 'family-photo' },
+  { src: 'family-pooja-room.png', out: 'family-photo', crop: { left: 0, top: 0, width: 1200, height: 1464 } }, // crop removes the camera date/place stamp
   { src: 'parents.png', out: 'parents-photo' },
   { src: 'nameboard.png', out: 'nameboard', crop: { left: 30, top: 125, width: 1540, height: 490 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.07.24 AM.jpeg', out: 'family-gallery-01', crop: { left: 0, top: 300, width: 960, height: 880 } },
-  { src: 'WhatsApp Image 2026-12-15 at 11.07.25 AM(2).jpeg', out: 'family-gallery-02', crop: { left: 0, top: 280, width: 725, height: 1080 } },
-  { src: 'WhatsApp Image 2026-12-15 at 11.07.25 AM(1).jpeg', out: 'family-gallery-03', crop: { left: 0, top: 300, width: 1200, height: 1160 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.38.34 AM.jpeg', out: 'family-gallery-04', crop: { left: 0, top: 0, width: 1280, height: 860 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.38.31 AM.jpeg', out: 'family-gallery-05' },
   { src: 'God.jpeg', out: 'divine-shrine' },

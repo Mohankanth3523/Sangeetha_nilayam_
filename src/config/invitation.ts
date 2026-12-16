@@ -130,6 +130,21 @@ export const invitation = {
     volume: 0.45,
   },
 
+  /* ---------------- Videos ----------------
+     The family's own clips (re-encoded for the web, sources in source-video/). */
+  videos: [
+    {
+      src: '/assets/video/moment-1.mp4',
+      poster: '/assets/video/moment-1-poster.webp',
+      caption: { en: 'Lighting the lamp in our pooja room', ta: 'பூஜை அறையில் தீபம் ஏற்றும் தருணம்' } as Bilingual,
+    },
+    {
+      src: '/assets/video/moment-2.mp4',
+      poster: '/assets/video/moment-2-poster.webp',
+      caption: { en: 'Stepping in with the holy lamp', ta: 'தீபத்துடன் இல்லத்தில் அடியெடுத்து வைக்கும் தருணம்' } as Bilingual,
+    },
+  ],
+
   /* ---------------- Images ---------------- */
   images: {
     /** the new home — the family's chosen picture (the only building image used) */
@@ -143,9 +158,9 @@ export const invitation = {
     familyPhoto: {
       src: img('family-photo'),
       srcSmall: imgSm('family-photo'),
-      alt: { en: 'Our family portrait', ta: 'எங்கள் குடும்பப் புகைப்படம்' },
-      width: 1400,
-      height: 931,
+      alt: { en: 'Our family at the pooja room of our new home', ta: 'எங்கள் புதிய இல்லத்தின் பூஜை அறையில் எங்கள் குடும்பம்' },
+      width: 1200,
+      height: 1464,
     } as Photo,
     parentsPhoto: {
       src: img('parents-photo'),
@@ -174,22 +189,6 @@ export const invitation = {
         caption: { en: 'Together at the temple', ta: 'கோயிலில் ஒன்றாக' },
         width: 960,
         height: 880,
-      },
-      {
-        src: img('family-gallery-02'),
-        srcSmall: imgSm('family-gallery-02'),
-        alt: { en: 'Family pilgrimage photograph at dusk', ta: 'மாலை நேர புனித யாத்திரைப் புகைப்படம்' },
-        caption: { en: 'A blessed pilgrimage', ta: 'புனித யாத்திரை' },
-        width: 725,
-        height: 1080,
-      },
-      {
-        src: img('family-gallery-03'),
-        srcSmall: imgSm('family-gallery-03'),
-        alt: { en: 'The children smiling together', ta: 'புன்னகையுடன் குழந்தைகள்' },
-        caption: { en: 'Our little joys', ta: 'எங்கள் செல்வங்கள்' },
-        width: 1200,
-        height: 1160,
       },
       {
         src: img('family-gallery-04'),
