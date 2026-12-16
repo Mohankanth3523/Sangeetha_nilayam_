@@ -21,10 +21,18 @@ export function Footer() {
         <p className="text-sm text-jasmine/85">
           Digital Invitation By <span className="zari-text font-semibold">{invitation.credit.name}</span>
         </p>
-        <a href={`tel:+91${invitation.credit.phone}`} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-turmeric via-marigold to-saffron px-5 text-sm font-semibold text-charcoal shadow-[0_6px_18px_-6px_rgb(247_179_43/0.7)]">
-          <Phone className="h-4 w-4" aria-hidden="true" />
-          {invitation.credit.phone}
-        </a>
+        <div className="mt-2 flex flex-wrap justify-center gap-2">
+          {invitation.credit.phones.map((phone) => (
+            <a
+              key={phone}
+              href={`tel:+91${phone}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-r from-turmeric via-marigold to-saffron px-5 text-sm font-semibold text-charcoal shadow-[0_6px_18px_-6px_rgb(247_179_43/0.7)]"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {phone}
+            </a>
+          ))}
+        </div>
       </div>
     </footer>
   );

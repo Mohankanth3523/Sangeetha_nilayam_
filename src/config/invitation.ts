@@ -212,7 +212,7 @@ export const invitation = {
   },
 
   /* ---------------- Footer credit ---------------- */
-  credit: { name: 'mkzora', phone: '8838935124' },
+  credit: { name: 'mkzora', phones: ['8838935124', '9962770114'] },
 
   /* ---------------- Decor photographs ----------------
      Free photos (Unsplash License) used only as festive backgrounds:
