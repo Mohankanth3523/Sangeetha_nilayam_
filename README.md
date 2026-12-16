@@ -64,8 +64,8 @@ camera watermarks), converts them to WebP in two sizes and writes them to
 
 | File in `public/assets/images/` | Used for | Made from |
 | --- | --- | --- |
-| `villa-exterior.webp` | Villa hero, final background, share preview | `Demo house.jpeg` |
-| `villa-view-02.webp` | Villa gallery | `Demo hosue.jpeg` |
+| `house-front.webp` | The new home (only building picture) | `source-photos/house-front.png` |
+| `og-image.jpg` | WhatsApp / social preview (family's design) | `source-photos/og-image.png` |
 | `family-photo.webp` | Main family portrait, final section | `WhatsApp … 11.38.12 AM.jpeg` |
 | `divine-shrine.webp` | Divine blessings section | `God.jpeg` |
 | `family-gallery-01…05.webp` | “Moments We Treasure” gallery | the other WhatsApp photos |
@@ -89,7 +89,7 @@ Optional slots from the original plan that are not used yet:
 `floral-decoration.webp`, `homam.webp`, `divine-lamp.webp`.
 The door, lamps, kolam, toran, jasmine strings and homam/pooja visuals are drawn
 in code as crisp SVG (`src/components/Ornaments.tsx`), so no image files are
-needed for them. To show an interior photo, add it to `villaGallery` in the config.
+needed for them. To change the house picture, replace `source-photos/house-front.png` and run `npm run assets:images`.
 
 If a photo file is missing, the site shows a neat “Photo coming soon” frame with
 the file name instead of a broken image.

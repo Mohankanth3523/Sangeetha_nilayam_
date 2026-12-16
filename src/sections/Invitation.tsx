@@ -63,7 +63,9 @@ function InvitationCard({ lang }: { lang: Lang }) {
       </ul>
 
       <Lotus className="mx-auto mt-8 h-8 w-12 text-gold" />
-      <p className="eyebrow mt-3 mb-2">{t.invitation.hostsLabel}</p>
+      <p className="eyebrow mt-3 mb-1">{t.family.grandBlessing}</p>
+      <p lang="en" className="font-display text-charcoal">{f.grandparents.map((p) => `Late ${p.name}`).join(' & ')}</p>
+      <p className="eyebrow mt-5 mb-2">{t.invitation.hostsLabel}</p>
       <ul lang="en" className="space-y-1 font-display text-charcoal">
         <li>{f.parents.map((p) => p.name).join(' & ')}</li>
         <li>{f.members.map((p) => p.name).join(' & ')}</li>

@@ -63,7 +63,7 @@ export function HouseIntroduction() {
           <Divider className="mx-auto mt-6 h-6 w-52" />
         </header>
 
-        <HouseShowcase photos={invitation.images.villaGallery} />
+        <HouseShowcase photos={[invitation.images.villaHero]} />
 
         <div className="mx-auto mt-14 max-w-3xl space-y-5 text-center">
           <m.blockquote

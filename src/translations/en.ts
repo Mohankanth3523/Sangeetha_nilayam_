@@ -54,6 +54,8 @@ export const en = {
     grandfather: 'Grandfather',
     grandmother: 'Grandmother',
     grandparents: 'Grandparents',
+    late: 'Late',
+    grandBlessing: 'With the blessings of our grandparents',
     parents: 'Parents',
     members: 'Family',
     children: 'Children',

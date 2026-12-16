@@ -56,6 +56,8 @@ export const ta: Translation = {
     grandfather: 'தாத்தா',
     grandmother: 'பாட்டி',
     grandparents: 'தாத்தா பாட்டி',
+    late: 'Late',
+    grandBlessing: 'எங்கள் தாத்தா பாட்டியின் ஆசியுடன்',
     parents: 'பெற்றோர்',
     members: 'குடும்பத்தினர்',
     children: 'குழந்தைகள்',

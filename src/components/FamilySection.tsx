@@ -19,6 +19,7 @@ export function FamilySection() {
   const asPeople = (list: Person[]) => list.map((p) => ({ name: p.name }));
 
   const groups: Group[] = [
+    { label: t.family.grandparents, people: f.grandparents.map((p) => ({ name: `${t.family.late} ${p.name}` })) },
     { label: t.family.parents, people: asPeople(f.parents) },
     { label: t.family.members, people: asPeople(f.members) },
     { label: t.family.children, people: asPeople(f.children) },

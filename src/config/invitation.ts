@@ -56,6 +56,8 @@ export const invitation = {
 
   /* ---------------- Family ---------------- */
   family: {
+    /** grandparents (both late), shown as names only */
+    grandparents: [{ name: 'Vellainaidu' }, { name: 'Renamma' }] as Person[],
     parents: [{ name: 'Kumar V' }, { name: 'Bhagyalakshmi K' }] as Person[],
     members: [{ name: 'Sureshkumar K (Sunil)' }, { name: 'Sangeetha D (Gowthami)' }] as Person[],
     children: [{ name: 'Akilesh S' }, { name: 'K S Pranav Adhithya' }, { name: 'KS Rhithvik Nilan' }] as Person[],
@@ -82,8 +84,9 @@ export const invitation = {
       isoDate: '2027-01-20',
       heading: { en: 'Housewarming Ceremony', ta: 'சுப கிரகப்பிரவேச விழா' },
       items: [
-        { title: { en: 'Satyanarayana Pooja', ta: 'சத்யநாராயண பூஜை' } },
-        { title: { en: 'Lunch', ta: 'மதிய விருந்து' }, time: { en: '1:00 PM', ta: 'மதியம் 1:00 மணி' }, image: 'feast' },
+        { title: { en: 'Housewarming Ceremony', ta: 'கிரகப்பிரவேசம்' }, time: { en: '4:30 AM – 6:30 AM', ta: 'அதிகாலை 4:30 – 6:30 மணி' } },
+        { title: { en: 'Satyanarayana Pooja', ta: 'சத்யநாராயண பூஜை' }, time: { en: '9:30 AM', ta: 'காலை 9:30 மணி' } },
+        { title: { en: 'Lunch', ta: 'மதிய விருந்து' }, time: { en: '12:00 Noon', ta: 'மதியம் 12:00 மணி' }, image: 'feast' },
       ],
       visual: 'pooja',
     },
@@ -91,12 +94,13 @@ export const invitation = {
 
   /* ---------------- Countdown ----------------
      target       – the moment the countdown runs to (India time).
-                    Switch to '2027-01-19T19:00:00+05:30' to count down
-                    to the Ganapathi Homam instead.
+                    Currently the 4:30 AM housewarming ceremony on
+                    20 January. Switch to '2027-01-19T19:00:00+05:30' for
+                    the Ganapathi Homam instead.
      celebrationStart – when the first ceremony begins.
      celebrationEnd   – after this a warm “thank you” message is shown. */
   countdown: {
-    target: '2027-01-20T00:00:00+05:30',
+    target: '2027-01-20T04:30:00+05:30',
     targetLabel: { en: 'Housewarming Day · 20 January 2027', ta: 'கிரகப்பிரவேச நாள் · 20 ஜனவரி 2027' } as Bilingual,
     celebrationStart: '2027-01-19T19:00:00+05:30',
     celebrationEnd: '2027-01-21T00:00:00+05:30',
@@ -128,31 +132,14 @@ export const invitation = {
 
   /* ---------------- Images ---------------- */
   images: {
+    /** the new home — the family's chosen picture (the only building image used) */
     villaHero: {
-      src: img('villa-exterior'),
-      srcSmall: imgSm('villa-exterior'),
-      alt: { en: 'Front view of Sangeetha Nilayam', ta: 'சங்கீதா நிலையத்தின் முன் தோற்றம்' },
-      width: 484,
-      height: 612,
+      src: img('house-front'),
+      srcSmall: imgSm('house-front'),
+      alt: { en: 'Sangeetha Nilayam, decorated for the housewarming', ta: 'கிரகப்பிரவேசத்திற்காக அலங்கரிக்கப்பட்ட சங்கீதா நிலையம்' },
+      width: 1600,
+      height: 900,
     } as Photo,
-    villaGallery: [
-      {
-        src: img('villa-exterior'),
-        srcSmall: imgSm('villa-exterior'),
-        alt: { en: 'Front elevation of Sangeetha Nilayam', ta: 'சங்கீதா நிலையத்தின் முகப்பு' },
-        caption: { en: 'The front elevation', ta: 'இல்லத்தின் முகப்பு' },
-        width: 484,
-        height: 612,
-      },
-      {
-        src: img('villa-view-02'),
-        srcSmall: imgSm('villa-view-02'),
-        alt: { en: 'Side view with the staircase and balconies', ta: 'படிக்கட்டு மற்றும் மாடங்களுடன் பக்கவாட்டுத் தோற்றம்' },
-        caption: { en: 'Balconies and the open staircase', ta: 'மாடங்களும் திறந்த படிக்கட்டும்' },
-        width: 648,
-        height: 872,
-      },
-    ] as Photo[],
     familyPhoto: {
       src: img('family-photo'),
       srcSmall: imgSm('family-photo'),

@@ -10,8 +10,6 @@ mkdirSync(OUT, { recursive: true });
 
 /** crop: area to keep (removes phone UI / camera watermarks). */
 const jobs = [
-  { src: 'Demo house.jpeg', out: 'villa-exterior', crop: { left: 28, top: 328, width: 484, height: 612 } },
-  { src: 'Demo hosue.jpeg', out: 'villa-view-02', crop: { left: 36, top: 450, width: 648, height: 872 } },
   { src: 'family-portrait-hd.png', out: 'family-photo' },
   { src: 'parents.png', out: 'parents-photo' },
   { src: 'nameboard.png', out: 'nameboard', crop: { left: 30, top: 125, width: 1540, height: 490 } },
@@ -58,27 +56,12 @@ for (const job of stock) {
   console.log('✓', job.out);
 }
 
-// Open Graph / WhatsApp preview image (1200×630 JPEG – best supported by WhatsApp)
-const title = `
-<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="g" x1="0" x2="1">
-      <stop offset="0" stop-color="#FFF8E9" stop-opacity="1"/>
-      <stop offset="0.52" stop-color="#FFF8E9" stop-opacity="0.96"/>
-      <stop offset="0.72" stop-color="#FFF8E9" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="#D6AE72" stroke-width="3"/>
-  <text x="80" y="190" font-family="Georgia, serif" font-size="30" fill="#9A7642" letter-spacing="6">SRI SAPTAKANIGAL THUNAI</text>
-  <text x="80" y="300" font-family="Georgia, serif" font-size="78" fill="#51483D">Sangeetha</text>
-  <text x="80" y="385" font-family="Georgia, serif" font-size="78" fill="#51483D">Nilayam</text>
-  <text x="80" y="455" font-family="Georgia, serif" font-size="32" fill="#9A7642" font-style="italic">Housewarming · Griha Pravesam</text>
-  <text x="80" y="510" font-family="Georgia, serif" font-size="30" fill="#51483D">19 &amp; 20 January 2027</text>
-</svg>`;
-const villa = await sharp(`${SRC}/Demo house.jpeg`).extract(jobs[0].crop).resize(560, 630, { fit: 'cover' }).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#FFF8E9' } })
-  .composite([{ input: villa, left: 640, top: 0 }, { input: Buffer.from(title), left: 0, top: 0 }])
-  .jpeg({ quality: 82 })
-  .toFile(`${OUT}/og-image.jpg`);
+// Open Graph / WhatsApp preview image: the family's own design, 1200×630 JPEG
+await sharp('source-photos/og-image.png').resize(1200, 630, { fit: 'cover' }).flatten({ background: '#ffffff' }).jpeg({ quality: 82, mozjpeg: true }).toFile(`${OUT}/og-image.jpg`);
 console.log('✓ og-image');
+
+// The new home (the only building picture on the site)
+for (const [w, q, suffix] of [[1600, 82, ''], [760, 78, '-sm']]) {
+  await sharp('source-photos/house-front.png').resize(w).webp({ quality: q }).toFile(`${OUT}/house-front${suffix}.webp`);
+}
+console.log('✓ house-front');

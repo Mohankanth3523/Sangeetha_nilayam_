@@ -29,7 +29,7 @@ export function HouseShowcase({ photos }: { photos: Photo[] }) {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-cream shadow-soft ring-1 ring-gold/40 sm:aspect-[4/3] lg:aspect-[16/10]">
+      <div className="shine-frame relative aspect-[16/9] overflow-hidden rounded-[2rem] bg-cream shadow-soft">
         <AnimatePresence initial={false}>
           <m.div
             key={photo.src}
