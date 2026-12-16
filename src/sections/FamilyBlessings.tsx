@@ -10,7 +10,7 @@ import { MarigoldToran } from '../components/Garland';
 
 export function FamilyBlessings() {
   const { t, pick } = useLanguage();
-  const { familyPhoto, eldersPhoto, familyGallery } = invitation.images;
+  const { familyPhoto, familyGallery } = invitation.images;
 
   return (
     <section id="family" aria-labelledby="family-title" className="section-pad relative scroll-mt-16 overflow-hidden silk-emerald text-jasmine">
@@ -26,7 +26,7 @@ export function FamilyBlessings() {
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <MarigoldToran className="relative z-10 mx-auto -mb-10 w-[96%] drop-shadow-[0_6px_6px_rgb(0_0_0/0.25)] sm:-mb-16" swags={4} />
-          <div className="zari-frame relative rounded-[1.75rem] bg-gradient-to-br from-[#fff3c4] via-zari to-marigold p-2.5 sm:p-3.5">
+          <div className="shine-frame zari-frame relative rounded-[1.75rem] p-2 sm:p-3">
             <Corner className="absolute top-1 left-1 z-10 h-12 w-12" />
             <Corner className="absolute top-1 right-1 z-10 h-12 w-12 -scale-x-100" />
             <Corner className="absolute bottom-1 left-1 z-10 h-12 w-12 -scale-y-100" />
@@ -38,20 +38,8 @@ export function FamilyBlessings() {
           </figcaption>
         </m.figure>
 
-        {/* names + elders' photo */}
-        <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <m.figure
-            className="mx-auto w-full max-w-sm"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 1 }}
-          >
-            <div className="zari-frame rounded-t-[999px] rounded-b-3xl bg-gradient-to-br from-[#fff3c4] via-zari to-marigold p-2.5">
-              <SmartImage photo={eldersPhoto} className="rounded-t-[999px] rounded-b-2xl" sizes="(min-width: 1024px) 384px, 90vw" />
-            </div>
-            <figcaption className="mt-4 text-center text-jasmine/80">{t.family.eldersCaption}</figcaption>
-          </m.figure>
+        {/* family names */}
+        <div className="mx-auto max-w-2xl">
           <FamilySection />
         </div>
 

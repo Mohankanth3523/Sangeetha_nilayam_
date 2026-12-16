@@ -15,6 +15,9 @@ import { Invitation } from './sections/Invitation';
 import { CelebrationSchedule } from './sections/CelebrationSchedule';
 import { FinalWelcome } from './sections/FinalWelcome';
 import { FestiveBanner } from './sections/FestiveBanner';
+import { ScrollProgress, SparkleTrail } from './components/Effects';
+import { ParentsBlessing } from './sections/ParentsBlessing';
+import { BestWishes } from './sections/BestWishes';
 import { ZariBand } from './components/Luxury';
 
 export default function App() {
@@ -28,6 +31,7 @@ export default function App() {
       <MusicProvider>
         <LazyMotion features={domAnimation} strict>
           <MotionConfig reducedMotion="user">
+            <SparkleTrail />
             {!introDone && <DoorIntro onOpenStart={() => setStage('site')} onDone={() => setIntroDone(true)} />}
 
             {stage === 'site' && (
@@ -40,6 +44,8 @@ export default function App() {
                   <div id="top" />
                   <DivineBlessings />
                   <ZariBand />
+                  <ParentsBlessing />
+                  <ZariBand />
                   <FamilyBlessings />
                   <ZariBand />
                   <HouseIntroduction />
@@ -48,12 +54,15 @@ export default function App() {
                   <ZariBand />
                   <CelebrationSchedule />
                   <Countdown />
+                  <BestWishes />
+                  <ZariBand />
                   <LocationSection />
                   <FinalWelcome />
                 </main>
                 <ZariBand />
                 <Footer />
                 {introDone && <MusicPlayer />}
+                <ScrollProgress />
               </>
             )}
           </MotionConfig>

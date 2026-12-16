@@ -40,15 +40,16 @@ export function PhotoGallery({ photos, label }: { photos: Photo[]; label: string
 
   return (
     <>
-      <ul aria-label={label} className="columns-2 gap-3 sm:gap-4 md:columns-3">
+      <ul aria-label={label} className="mx-auto max-w-5xl columns-1 gap-6 sm:columns-2 sm:gap-6">
         {photos.map((p, i) => (
           <m.li
             key={p.src}
-            className="mb-3 break-inside-avoid sm:mb-4"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ duration: 0.7, delay: (i % 3) * 0.08 }}
+            className="mb-6 break-inside-avoid"
+            initial={{ opacity: 0, y: 60, scale: 0.92, rotate: i % 2 ? 2.5 : -2.5, clipPath: 'inset(12% 12% 12% 12% round 24px)' }}
+            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0, clipPath: 'inset(0% 0% 0% 0% round 24px)' }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 1.1, delay: (i % 2) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -8, rotate: i % 2 ? 0.8 : -0.8 }}
           >
             <button
               type="button"
@@ -56,21 +57,21 @@ export function PhotoGallery({ photos, label }: { photos: Photo[]; label: string
                 lastTrigger.current = e.currentTarget;
                 setIndex(i);
               }}
-              className="group relative block w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#fff3c4] via-zari to-marigold p-1.5 text-left shadow-[0_20px_40px_-20px_rgb(0_0_0/0.6)]"
+              className="shine-frame group relative block w-full rounded-3xl p-2 text-left shadow-[0_30px_60px_-25px_rgb(0_0_0/0.75)]"
               aria-label={`${t.image.open}: ${pick(p.caption ?? p.alt)}`}
             >
               <SmartImage
                 photo={p}
-                className="rounded-xl"
-                imgClassName="transition-transform duration-700 group-hover:scale-105"
-                sizes="(min-width: 768px) 33vw, 50vw"
+                className="rounded-[1.2rem]"
+                imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-110"
+                sizes="(min-width: 640px) 50vw, 100vw"
               />
               {p.caption && (
-                <span className="absolute inset-x-1.5 bottom-1.5 rounded-b-xl bg-gradient-to-t from-emerald-night/85 to-transparent px-3 pt-8 pb-2.5 text-[0.8rem] font-medium text-warm-white">
+                <span className="absolute inset-x-2 bottom-2 rounded-b-[1.2rem] bg-gradient-to-t from-emerald-night/90 to-transparent px-5 pt-14 pb-4 font-display text-lg text-jasmine italic [:lang(ta)_&]:font-tamil [:lang(ta)_&]:text-base [:lang(ta)_&]:not-italic">
                   {pick(p.caption)}
                 </span>
               )}
-              <Expand className="absolute top-3 right-3 h-7 w-7 rounded-full bg-warm-white/80 p-1.5 text-charcoal opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+              <Expand className="absolute top-5 right-5 h-9 w-9 rounded-full bg-emerald-night/60 p-2 text-turmeric backdrop-blur transition group-hover:scale-110" aria-hidden="true" />
             </button>
           </m.li>
         ))}

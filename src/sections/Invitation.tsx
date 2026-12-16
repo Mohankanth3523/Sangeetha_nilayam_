@@ -65,11 +65,12 @@ function InvitationCard({ lang }: { lang: Lang }) {
       <Lotus className="mx-auto mt-8 h-8 w-12 text-gold" />
       <p className="eyebrow mt-3 mb-2">{t.invitation.hostsLabel}</p>
       <ul lang="en" className="space-y-1 font-display text-charcoal">
-        <li>{f.grandfather.name} &amp; {f.grandmother.name}</li>
         <li>{f.parents.map((p) => p.name).join(' & ')}</li>
         <li>{f.members.map((p) => p.name).join(' & ')}</li>
         <li className="text-sm text-charcoal-soft">{f.children.map((p) => p.name).join(' · ')}</li>
       </ul>
+      <p className="eyebrow mt-6 mb-1">{t.bestWishes.heading}</p>
+      <p lang="en" className="font-display text-sm text-charcoal">{f.bestWishes.map((p) => p.name).join(' · ')}</p>
       <p className="mt-7 font-semibold text-gold-deep">{t.invitation.awaiting}</p>
     </article>
   );

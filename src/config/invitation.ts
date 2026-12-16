@@ -56,11 +56,11 @@ export const invitation = {
 
   /* ---------------- Family ---------------- */
   family: {
-    grandfather: { name: 'Vellainaidu' } as Person,
-    grandmother: { name: 'Renamma' } as Person,
     parents: [{ name: 'Kumar V' }, { name: 'Bhagyalakshmi K' }] as Person[],
     members: [{ name: 'Sureshkumar K (Sunil)' }, { name: 'Sangeetha D (Gowthami)' }] as Person[],
     children: [{ name: 'Akilesh S' }, { name: 'K S Pranav Adhithya' }, { name: 'KS Rhithvik Nilan' }] as Person[],
+    /** 'Best Wishes' from — names exactly as supplied */
+    bestWishes: [{ name: 'Santhosh Kumar k' }, { name: 'Pavithra s' }, { name: 'Harshath S' }, { name: 'Mithun raj S' }] as Person[],
   },
 
   /* ---------------- Ceremony schedule ----------------
@@ -158,15 +158,17 @@ export const invitation = {
       srcSmall: imgSm('family-photo'),
       alt: { en: 'Our family portrait', ta: 'எங்கள் குடும்பப் புகைப்படம்' },
       width: 1400,
-      height: 933,
+      height: 931,
     } as Photo,
-    eldersPhoto: {
-      src: img('grandparents-photo'),
-      srcSmall: imgSm('grandparents-photo'),
-      alt: { en: 'Our elders, garlanded with blessings', ta: 'மாலை அணிந்த எங்கள் பெரியோர்கள்' },
-      width: 960,
-      height: 1280,
+    parentsPhoto: {
+      src: img('parents-photo'),
+      srcSmall: imgSm('parents-photo'),
+      alt: { en: 'Our parents, Kumar V and Bhagyalakshmi K', ta: 'எங்கள் பெற்றோர், Kumar V மற்றும் Bhagyalakshmi K' },
+      width: 1086,
+      height: 1448,
     } as Photo,
+    /** the family's glowing nameboard, shown above the door in the intro */
+    nameboard: { src: img('nameboard'), srcSmall: imgSm('nameboard'), width: 1400, height: 445 },
     shrine: {
       src: img('divine-shrine'),
       srcSmall: imgSm('divine-shrine'),

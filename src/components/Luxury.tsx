@@ -81,3 +81,33 @@ export function PhotoBackdrop({
     </div>
   );
 }
+
+/** A slowly turning golden mandala, drawn behind portraits. */
+export function Mandala({ className = '' }: { className?: string }) {
+  const petals = Array.from({ length: 16 }, (_, i) => i * 22.5);
+  const dots = Array.from({ length: 32 }, (_, i) => i * 11.25);
+  return (
+    <svg viewBox="-100 -100 200 200" className={`animate-[rays_90s_linear_infinite] motion-reduce:animate-none ${className}`} aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="0.6">
+        <circle r="96" />
+        <circle r="90" strokeDasharray="1 3" />
+        <circle r="62" />
+        <circle r="34" />
+        {petals.map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d="M0 -34 C 14 -48, 14 -70, 0 -88 C -14 -70, -14 -48, 0 -34 Z" />
+            <path d="M0 -40 C 7 -52, 7 -66, 0 -78 C -7 -66, -7 -52, 0 -40 Z" opacity="0.6" />
+          </g>
+        ))}
+        {petals.map((a) => (
+          <path key={'s' + a} transform={`rotate(${a + 11.25})`} d="M0 -62 L 6 -74 L 0 -86 L -6 -74 Z" opacity="0.7" />
+        ))}
+      </g>
+      <g fill="currentColor">
+        {dots.map((a) => (
+          <circle key={a} transform={`rotate(${a}) translate(0 -93)`} r="1.3" />
+        ))}
+      </g>
+    </svg>
+  );
+}

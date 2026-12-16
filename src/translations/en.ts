@@ -17,6 +17,7 @@ export const en = {
   },
   intro: {
     almighty: 'With the blessings of the Almighty',
+    title: 'House Warming Invitation',
     welcomeTo: 'Welcome to',
     tagline: 'A New Beginning. A New Home. A Lifetime of Memories.',
     open: 'Tap to Open the Door',
@@ -31,12 +32,21 @@ export const en = {
     unmute: 'Unmute',
     loading: 'Loading music…',
     unavailable: 'Music is unavailable right now',
-    nowPlaying: 'Aayiram Jannal Veedu',
+    nowPlaying: 'Our housewarming song',
   },
   divine: {
     eyebrow: 'Divine Blessings',
     body: 'With folded hands, we seek the grace of Sri Saptakanigal, our guardian deities, as we step into our new home.',
     lampNote: 'May the light of the lamp fill every corner of our home with peace and prosperity.',
+  },
+  parents: {
+    eyebrow: 'Our Parents',
+    heading: 'With the Blessings of Our Parents',
+    caption: 'Their love built this home, brick by brick, prayer by prayer.',
+  },
+  bestWishes: {
+    eyebrow: 'With Love',
+    heading: 'Best Wishes',
   },
   family: {
     eyebrow: 'Our Family',

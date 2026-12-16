@@ -39,7 +39,7 @@ Everything guests read that is specific to this family lives in
 **`src/config/invitation.ts`**:
 
 - house name and divine blessing (English + Tamil)
-- grandparents, parents, family members and children (shown exactly as typed)
+- parents, family members and children (shown exactly as typed)
 - the two ceremony days, their titles and times (only the times you list are shown)
 - countdown target (`countdown.target`, India time `+05:30`) — currently
   **20 January 2027, 00:00 IST**. To count down to the Ganapathi Homam instead,
@@ -67,7 +67,6 @@ camera watermarks), converts them to WebP in two sizes and writes them to
 | `villa-exterior.webp` | Villa hero, final background, share preview | `Demo house.jpeg` |
 | `villa-view-02.webp` | Villa gallery | `Demo hosue.jpeg` |
 | `family-photo.webp` | Main family portrait, final section | `WhatsApp … 11.38.12 AM.jpeg` |
-| `grandparents-photo.webp` | Elders' blessing portrait | `Thatha_patti.jpeg` |
 | `divine-shrine.webp` | Divine blessings section | `God.jpeg` |
 | `family-gallery-01…05.webp` | “Moments We Treasure” gallery | the other WhatsApp photos |
 | `og-image.jpg` (1200×630) | WhatsApp / social link preview | villa photo + title |
@@ -126,7 +125,7 @@ and update the credit in `src/config/invitation.ts` (`decor`).
 | File | Length | What it is |
 | --- | --- | --- |
 | `background-music.mp3` | 58 s seamless loop | Tamil *mangala isai*: two nadaswaram reeds playing an original melody in raga **Hamsadhwani** (the raga of Lord Vinayaka), ottu drone, thavil drum and jalra cymbals in adi talam |
-| `housewarming-song.mp3` | 50 s loop | **Currently used.** The song the family chose (from their own file, kept in `source-audio/`), volume-levelled with soft fades. It is a film song, so its copyright belongs to its owners; to use the copyright-free track instead, set `backgroundMusic` in the config back to `background-music.mp3`. |
+| `housewarming-song.mp3` | 2.5 min loop | **Currently used.** The song the family chose (their own file, kept in `source-audio/`), volume-levelled with soft fades. If it is a commercial song, its copyright belongs to its owners; to use the copyright-free track instead, set `backgroundMusic` in the config back to `background-music.mp3`. |
 | `door-open.mp3` | 4.5 s | Soft wooden release, air swell and chimes |
 | `temple-bell.mp3` | 6 s | A single brass bell (spare effect) |
 

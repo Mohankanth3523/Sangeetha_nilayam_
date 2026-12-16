@@ -12,8 +12,9 @@ mkdirSync(OUT, { recursive: true });
 const jobs = [
   { src: 'Demo house.jpeg', out: 'villa-exterior', crop: { left: 28, top: 328, width: 484, height: 612 } },
   { src: 'Demo hosue.jpeg', out: 'villa-view-02', crop: { left: 36, top: 450, width: 648, height: 872 } },
-  { src: 'WhatsApp Image 2026-12-15 at 11.38.12 AM.jpeg', out: 'family-photo' },
-  { src: 'Thatha_patti.jpeg', out: 'grandparents-photo' },
+  { src: 'family-portrait-hd.png', out: 'family-photo' },
+  { src: 'parents.png', out: 'parents-photo' },
+  { src: 'nameboard.png', out: 'nameboard', crop: { left: 30, top: 125, width: 1540, height: 490 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.07.24 AM.jpeg', out: 'family-gallery-01', crop: { left: 0, top: 300, width: 960, height: 880 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.07.25 AM(2).jpeg', out: 'family-gallery-02', crop: { left: 0, top: 280, width: 725, height: 1080 } },
   { src: 'WhatsApp Image 2026-12-15 at 11.07.25 AM(1).jpeg', out: 'family-gallery-03', crop: { left: 0, top: 300, width: 1200, height: 1160 } },
