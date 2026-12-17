@@ -134,13 +134,13 @@ export const invitation = {
      The family's own clips (re-encoded for the web, sources in source-video/). */
   videos: [
     {
-      src: '/assets/video/pooja-lamp.mp4',
-      poster: '/assets/video/pooja-lamp-poster.webp',
+      src: '/assets/video/family-clip-b.mp4',
+      poster: '/assets/video/family-clip-b-poster.webp',
       caption: { en: 'Lighting the lamp in our pooja room', ta: 'பூஜை அறையில் தீபம் ஏற்றும் தருணம்' } as Bilingual,
     },
     {
-      src: '/assets/video/griha-pravesam-entry.mp4',
-      poster: '/assets/video/griha-pravesam-entry-poster.webp',
+      src: '/assets/video/family-clip-a.mp4',
+      poster: '/assets/video/family-clip-a-poster.webp',
       caption: { en: 'Stepping in with the holy lamp', ta: 'தீபத்துடன் இல்லத்தில் அடியெடுத்து வைக்கும் தருணம்' } as Bilingual,
     },
   ],
