@@ -134,13 +134,13 @@ export const invitation = {
      The family's own clips (re-encoded for the web, sources in source-video/). */
   videos: [
     {
-      src: '/assets/video/moment-1.mp4',
-      poster: '/assets/video/moment-1-poster.webp',
+      src: '/assets/video/pooja-lamp.mp4',
+      poster: '/assets/video/pooja-lamp-poster.webp',
       caption: { en: 'Lighting the lamp in our pooja room', ta: 'பூஜை அறையில் தீபம் ஏற்றும் தருணம்' } as Bilingual,
     },
     {
-      src: '/assets/video/moment-2.mp4',
-      poster: '/assets/video/moment-2-poster.webp',
+      src: '/assets/video/griha-pravesam-entry.mp4',
+      poster: '/assets/video/griha-pravesam-entry-poster.webp',
       caption: { en: 'Stepping in with the holy lamp', ta: 'தீபத்துடன் இல்லத்தில் அடியெடுத்து வைக்கும் தருணம்' } as Bilingual,
     },
   ],
@@ -169,6 +169,12 @@ export const invitation = {
       width: 1086,
       height: 1448,
     } as Photo,
+    /** Murugan's Vel with the peacock — the cinematic first frame of the intro */
+    velPeacock: {
+      src: img('vel-peacock'),
+      srcSmall: imgSm('vel-peacock'),
+      alt: { en: "Lord Murugan's Vel with his peacock", ta: 'முருகனின் வேலும் மயிலும்' } as Bilingual,
+    },
     /** the family's glowing nameboard, shown above the door in the intro */
     nameboard: { src: img('nameboard'), srcSmall: imgSm('nameboard'), width: 1400, height: 445 },
     shrine: {

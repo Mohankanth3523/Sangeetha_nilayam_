@@ -12,7 +12,7 @@ import { useMusic } from "../context/MusicContext";
 import { invitation } from "../config/invitation";
 import { playEffect } from "../hooks/useAudio";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { VelPrelude } from "./VelPrelude";
+import { PRELUDE_SECONDS, VelPrelude } from "./VelPrelude";
 
 type Phase = "closed" | "opening" | "entering";
 
@@ -257,7 +257,7 @@ export function DoorIntro({ onOpenStart, onDone }: Props) {
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const pt = window.setTimeout(() => setPrelude(false), 3600);
+    const pt = window.setTimeout(() => setPrelude(false), PRELUDE_SECONDS * 1000);
     return () => {
       window.clearTimeout(pt);
       document.body.style.overflow = prev;
