@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
-import { Navigation, MapPin, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { Navigation, MapPin, ExternalLink, Bus, Copy, Check } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { invitation } from '../config/invitation';
 import { SectionHeading } from './SectionHeading';
@@ -35,7 +36,18 @@ function MapIllustration() {
 
 export function LocationSection() {
   const { t, pick } = useLanguage();
-  const { mapsUrl, address } = invitation.location;
+  const { mapsUrl, address, busRoutes } = invitation.location;
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    if (!address) return;
+    try {
+      await navigator.clipboard.writeText(address.join(' '));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      /* clipboard unavailable: the address stays visible to copy by hand */
+    }
+  };
 
   return (
     <section id="location" aria-labelledby="location-title" className="section-pad silk-leaf scroll-mt-16">
@@ -65,7 +77,50 @@ export function LocationSection() {
           </a>
 
           <div className="space-y-5 p-6 text-center sm:p-8">
-            <p className="text-charcoal-soft">{address ? pick(address) : t.location.addressPending}</p>
+            {address ? (
+              <div className="mx-auto max-w-md rounded-2xl bg-cream/70 px-5 py-5 ring-1 ring-gold/40">
+                <p className="eyebrow mb-3 flex items-center justify-center gap-1.5">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  {t.location.addressLabel}
+                </p>
+                <address lang="en" className="font-display text-lg leading-relaxed text-charcoal not-italic sm:text-xl">
+                  {address.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+                <button type="button" onClick={copy} className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 text-sm font-semibold text-gold-deep ring-1 ring-gold/60 transition hover:bg-gold/10" aria-live="polite">
+                  {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+                  {copied ? t.location.copied : t.location.copy}
+                </button>
+              </div>
+            ) : (
+              <p className="text-charcoal-soft">{t.location.addressPending}</p>
+            )}
+
+            {busRoutes.length > 0 && (
+              <div className="mx-auto max-w-md rounded-2xl bg-cream/70 px-5 py-5 ring-1 ring-gold/40">
+                <p className="eyebrow mb-4 flex items-center justify-center gap-1.5">
+                  <Bus className="h-4 w-4" aria-hidden="true" />
+                  {t.location.busLabel}
+                </p>
+                <div className="space-y-4">
+                  {busRoutes.map((r) => (
+                    <div key={r.from.en}>
+                      <p className="mb-2 font-semibold text-charcoal">{pick(r.from)}</p>
+                      <ul className="flex flex-wrap justify-center gap-2">
+                        {r.routes.map((n) => (
+                          <li key={n} className="rounded-full bg-gradient-to-r from-turmeric via-marigold to-saffron px-3.5 py-1 text-sm font-bold text-charcoal shadow-[0_4px_12px_-6px_rgb(247_179_43/0.8)]">
+                            {n}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
                 <Navigation className="h-5 w-5" aria-hidden="true" />

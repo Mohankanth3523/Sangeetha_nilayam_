@@ -105,6 +105,10 @@ export const en = {
   location: {
     eyebrow: 'Location',
     heading: 'Find Your Way to Sangeetha Nilayam',
+    addressLabel: 'Address',
+    busLabel: 'Bus Routes',
+    copy: 'Copy address',
+    copied: 'Address copied',
     addressPending: 'The exact location is pinned on Google Maps. Tap below for turn-by-turn directions.',
     directions: 'Get Directions',
     openMaps: 'Open in Google Maps',
