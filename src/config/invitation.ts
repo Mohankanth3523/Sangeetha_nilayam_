@@ -111,8 +111,8 @@ export const invitation = {
      The map link is used exactly as supplied. */
   location: {
     mapsUrl: 'https://maps.app.goo.gl/SJbdYzFSDGgs5zJY8',
-    /** address lines exactly as the family gave them ("Vonayaka" corrected to "Vinayaka") */
-    address: ['#18, 6th Cross, Vinayaka Layout,', 'Gathi Sidanahalli, Kittanahalli,', 'PO: Kittanahalli, Bengaluru – 562130'] as string[] | null,
+    /** address lines with the family's exact spellings (18 Dec 2026) */
+    address: ['#18, 6th Cross, Vinayaka Layout,', 'Gatti Sidanahalli, Kitthanakalli,', 'PO: Kitthanahalli, Banglore – 562130'] as string[] | null,
     /** BMTC buses to the area, as the family listed them */
     busRoutes: [
       { from: { en: 'From K.R. Market', ta: 'கே.ஆர். மார்க்கெட்டிலிருந்து' } as Bilingual, routes: ['245', '245-A', '245-B', '245-H', '245-E'] },
